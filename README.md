@@ -1,15 +1,46 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="Quinten: systems administrator and software developer at iMobility, South Africa. I run voice platforms and write the software that sits on top of them.">
+  <img src="assets/header-light.svg" width="100%" alt="Quinten: systems administrator and software developer at iMobility, South Africa. I build the whole call: from the carrier trunk to the AI on the line.">
 </picture>
 
-I work across both sides of telecoms: running the SIP and media platforms, and building the call-flow engines, portals and tools that make them manageable for customers and support teams. Most of that work is private, so this page shows what it covers and the parts that are open.
+Most of what I build is private, so this page is less a list of repositories and more a CV: what I can do, and the kind of things I have shipped with it.
 
-## What I work on
+## One call, end to end
+
+Every hop of a phone call is something I have built, run or debugged.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/focus-dark.svg">
-  <img src="assets/focus-light.svg" width="100%" alt="Voice platforms: Kazoo, FreeSWITCH, Kamailio and rtpengine. Call classification: a FreeSWITCH module that tells people from machines, with training and a hosted API. Agents and MCP servers: SIP capture, monitoring and carrier APIs, and AI voice agents in live calls. Portals and products: customer portals, staff CRMs and number intelligence.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ladder-dark.svg">
+  <img src="assets/ladder-light.svg" width="100%" alt="A SIP call flow from carrier to Kamailio to FreeSWITCH to the app. Carrier interconnects: SIP trunks, number formats and softswitch routing. Edge and security: trusted IPs, scanner filtering and toll-fraud checks. Media and modules: FreeSWITCH modules in C for audio streaming and call detection. Call control: ESL apps, Kazoo call flows, dialers and SMS-to-voice. Real-time AI: live call audio to speech engines and AI voice agents. After the call: CDRs in ClickHouse, HOMER captures and fraud reports.">
+</picture>
+
+## What I can do
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
+  <img src="assets/skills-light.svg" width="100%" alt="Run voice platforms: Kazoo, FreeSWITCH, Kamailio, HAProxy and CouchDB. Write low-level code: FreeSWITCH modules in C, Kazoo patches in Erlang, ESP32 firmware. Put machine learning on calls: label, train and run a classifier inside the switch. Build AI agents and MCP servers. Ship products end to end: API, workers and a phone-first portal. Keep it running: Ansible, Docker, Proxmox, Prometheus, Grafana, Checkmk and HOMER.">
+</picture>
+
+## Things I have built
+
+| What it does | Built with |
+| --- | --- |
+| Hosted call classification: a SIP gateway, an HTTP and WebSocket API, a client portal and the training pipeline behind it | C, TypeScript, Python, ClickHouse |
+| Number intelligence: lookups, monitoring and alerts | TypeScript |
+| Debt collections over WhatsApp, email and AI voice, with company and admin portals | TypeScript |
+| Call recording QA that checks leads before they reach the closing agent | TypeScript |
+| Voice broadcast and campaign dialling | Python, FreeSWITCH |
+| A React replacement for the Kazoo PBX admin interface | React, TypeScript |
+| A sales CRM with reports, calendar sync and push notifications | React, Express |
+| SMS hubbing, and a gateway that turns SMPP messages into voice calls | Node.js, Python, Jasmin |
+| A support assistant that reads SIP captures and call flows | TypeScript, MCP |
+| Click-to-call browser extensions | JavaScript |
+
+## Side builds
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/side-dark.svg">
+  <img src="assets/side-light.svg" width="100%" alt="ADS-B radar: ESP32 firmware for a touchscreen board that plots aircraft overhead. Flight estimator: charter flight feasibility with crew currency, weight and balance, and performance. Second brain: a Markdown vault with an MCP server, REST API and graph explorer.">
 </picture>
 
 ## Open source
@@ -24,9 +55,10 @@ I work across both sides of telecoms: running the SIP and media platforms, and b
 | Area | Tools |
 | --- | --- |
 | Voice and signalling | Kazoo, FreeSWITCH, Kamailio, rtpengine, SIP, WebRTC, Jambonz, HOMER |
+| Messaging | SMPP, Jasmin, WhatsApp |
 | Languages | TypeScript, Python, C, C++, Erlang, Shell |
 | Apps | React, Vite, Node.js, Fastify, Express, Django |
-| Data and messaging | PostgreSQL, ClickHouse, CouchDB, Redis, RabbitMQ |
+| Data | PostgreSQL, ClickHouse, CouchDB, Redis, RabbitMQ |
 | Platform | Debian, Docker, Ansible, Proxmox, HAProxy, Prometheus, Grafana, Checkmk |
 
 ## How I work

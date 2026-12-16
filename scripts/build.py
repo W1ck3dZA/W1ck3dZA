@@ -162,25 +162,70 @@ def header(t: dict, d: dict) -> str:
     return svg(W, H, f"{name}: {d['role']}", o)
 
 
-def focus(t: dict, d: dict) -> str:
-    W, gap, cw, ch = 880, 16, 432, 172
-    rows = (len(d["focus"]) + 1) // 2
+def grid(t: dict, items: list[dict], label: str, cols: int = 2) -> str:
+    """Cards with an icon, a title, a few lines and tag pills, `cols` to a row."""
+    W, gap = 880, 16
+    cw = (W - gap * (cols - 1)) / cols
+    lines = max(len(f["lines"]) for f in items)
+    ch = 130 + lines * 21
+    rows = (len(items) + cols - 1) // cols
     H = rows * ch + (rows - 1) * gap
     o = []
-    for i, f in enumerate(d["focus"]):
-        x = (i % 2) * (cw + gap)
-        y = (i // 2) * (ch + gap)
+    for i, f in enumerate(items):
+        x = (i % cols) * (cw + gap)
+        y = (i // cols) * (ch + gap)
         o.append(card(x, y, cw, ch, t))
         o.append(icon(f["icon"], x + 24, y + 24, 22, t["accent"]))
         o.append(text(f["title"], x + 56, y + 41, 17, t["fg"], "bold"))
         for j, line in enumerate(f["lines"]):
             o.append(text(line, x + 24, y + 78 + j * 21, 14, t["mute"], "medium"))
         px = x + 24
-        for tag in f["tags"]:
+        for tag in f.get("tags", []):
             m, w = pill(tag, px, y + ch - 46, t)
             o.append(m)
             px += w + 6
-    return svg(W, H, "What I work on: " + ", ".join(f["title"] for f in d["focus"]), o)
+    return svg(W, int(H), label + ": " + ", ".join(f["title"] for f in items), o)
+
+
+def ladder(t: dict, d: dict) -> str:
+    """A SIP ladder diagram: one call from carrier to app, with what I build at each hop."""
+    lanes = d["ladder"]["lanes"]
+    rows = d["ladder"]["rows"]
+    W, top, step = 880, 112, 66
+    H = top + (len(rows) - 1) * step + 52
+    lx = [64 + i * 108 for i in range(len(lanes))]
+    tx = lx[-1] + 64
+    o = [card(0, 0, W, H, t, 22)]
+    for x, name in zip(lx, lanes):
+        o.append(text(name, x, 46, 13, t["fg"], "bold", anchor="middle"))
+        o.append(f'<line x1="{x}" y1="62" x2="{x}" y2="{H - 28}" stroke="{t["line2"]}" '
+                 f'stroke-width="1.5"/>')
+    o.append(f'<line x1="24" y1="70" x2="{W - 24}" y2="70" stroke="{t["line"]}"/>')
+
+    def head(x: float, y: float, direction: int, colour: str) -> str:
+        return (f'<path d="M{x - 7 * direction} {y - 4.5} L{x} {y} L{x - 7 * direction} {y + 4.5}" '
+                f'fill="none" stroke="{colour}" stroke-width="1.6" stroke-linecap="round" '
+                f'stroke-linejoin="round"/>')
+
+    for i, r in enumerate(rows):
+        y = top + i * step
+        a, b = lx[r["from"]], lx[r["to"]]
+        media = r.get("media", False)
+        colour = t["accent"] if media else t["fg"]
+        dash = ' stroke-dasharray="5 5"' if media else ""
+        o.append(f'<line x1="{a}" y1="{y}" x2="{b}" y2="{y}" stroke="{colour}" '
+                 f'stroke-width="1.6"{dash}/>')
+        direction = 1 if b > a else -1
+        o.append(head(b, y, direction, colour))
+        if media:
+            o.append(head(a, y, -direction, colour))
+        o.append(f'<circle cx="{a}" cy="{y}" r="3.5" fill="{colour}"/>')
+        o.append(text(r["msg"], (a + b) / 2, y - 9, 12, t["accent"] if media else t["muf"],
+                      "bold", anchor="middle"))
+        o.append(text(r["title"], tx, y - 4, 15, t["fg"], "bold"))
+        o.append(text(r["line"], tx, y + 16, 13.5, t["mute"], "medium"))
+    return svg(W, H, "One call, end to end: " + "; ".join(
+        f'{r["title"]}: {r["line"]}' for r in rows), o)
 
 
 def project(t: dict, p: dict) -> str:
@@ -227,7 +272,9 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     for mode, t in THEMES.items():
         (OUT / f"header-{mode}.svg").write_text(header(t, d))
-        (OUT / f"focus-{mode}.svg").write_text(focus(t, d))
+        (OUT / f"ladder-{mode}.svg").write_text(ladder(t, d))
+        (OUT / f"skills-{mode}.svg").write_text(grid(t, d["skills"], "What I can do"))
+        (OUT / f"side-{mode}.svg").write_text(grid(t, d["side"], "Side builds", cols=3))
         for p in d["projects"]:
             slug = p["repo"].split("/")[1].lower()
             (OUT / f"project-{slug}-{mode}.svg").write_text(project(t, p))
