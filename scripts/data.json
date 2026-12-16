@@ -1,0 +1,94 @@
+{
+  "name": "Quinten",
+  "role": "Systems administrator and software developer",
+  "summary": "I run voice platforms and write the software that sits on top of them.",
+  "facts": [
+    ["building-2", "iMobility"],
+    ["map-pin", "South Africa"],
+    ["radio-tower", "SIP, media and CPaaS"]
+  ],
+  "focus": [
+    {
+      "icon": "phone-call",
+      "title": "Voice platforms",
+      "lines": [
+        "Kazoo clusters with FreeSWITCH and Kamailio: building",
+        "the images, patching modules and running production."
+      ],
+      "tags": ["Kazoo", "FreeSWITCH", "Kamailio", "rtpengine"]
+    },
+    {
+      "icon": "audio-waveform",
+      "title": "Call classification",
+      "lines": [
+        "A FreeSWITCH module that tells people from machines",
+        "offline, with a training pipeline and a hosted API."
+      ],
+      "tags": ["C", "Python", "ClickHouse"]
+    },
+    {
+      "icon": "bot",
+      "title": "Agents and MCP servers",
+      "lines": [
+        "MCP servers for SIP capture, monitoring and carrier",
+        "APIs, and AI voice agents bridged into live calls."
+      ],
+      "tags": ["MCP", "HOMER", "Checkmk", "ESL"]
+    },
+    {
+      "icon": "layout-dashboard",
+      "title": "Portals and products",
+      "lines": [
+        "Customer portals, staff CRMs and number intelligence,",
+        "phone-first and built on one shared design system."
+      ],
+      "tags": ["React", "TypeScript", "Node.js", "Django"]
+    }
+  ],
+  "projects": [
+    {
+      "repo": "W1ck3dZA/mod_audio_fork",
+      "name": "mod_audio_fork",
+      "lines": [
+        "FreeSWITCH module that streams call audio",
+        "to a WebSocket server in real time."
+      ],
+      "language": "C++",
+      "stars": 28,
+      "forks": 22
+    },
+    {
+      "repo": "W1ck3dZA/cloudvoice-portal",
+      "name": "cloudvoice-portal",
+      "lines": [
+        "Customer administration portal for a",
+        "multi-tenant cloud voice platform."
+      ],
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "repo": "W1ck3dZA/simple-ws-recorder",
+      "name": "simple-ws-recorder",
+      "lines": [
+        "Minimal WebSocket server that accepts",
+        "audio streams and records the calls."
+      ],
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "repo": "W1ck3dZA/SIPp",
+      "name": "SIPp",
+      "lines": [
+        "Install script and UAC and UAS scenarios",
+        "for SIP load, media and failure testing."
+      ],
+      "language": "Shell",
+      "stars": 0,
+      "forks": 0
+    }
+  ]
+}
