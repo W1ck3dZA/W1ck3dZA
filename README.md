@@ -1,60 +1,41 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="Quinten: systems administrator and software developer at iMobility, South Africa. I run voice platforms and write the software that sits on top of them.">
+</picture>
 
-# Hi, I'm Quinten
+I work across both sides of telecoms: running the SIP and media platforms, and building the call-flow engines, portals and tools that make them manageable for customers and support teams. Most of that work is private, so this page shows what it covers and the parts that are open.
 
-**Systems administrator and software developer building telephony and CPaaS infrastructure**
+## What I work on
 
-Working at iMobility, a South African telecommunications business
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/focus-dark.svg">
+  <img src="assets/focus-light.svg" width="100%" alt="Voice platforms: Kazoo, FreeSWITCH, Kamailio and rtpengine. Call classification: a FreeSWITCH module that tells people from machines, with training and a hosted API. Agents and MCP servers: SIP capture, monitoring and carrier APIs, and AI voice agents in live calls. Portals and products: customer portals, staff CRMs and number intelligence.">
+</picture>
 
-![FreeSWITCH](https://img.shields.io/badge/FreeSWITCH-0b6b3a?style=flat-square)
-![Kamailio](https://img.shields.io/badge/Kamailio-1f4e79?style=flat-square)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776ab?style=flat-square&logo=python&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ed?style=flat-square&logo=docker&logoColor=white)
+## Open source
 
-</div>
-
----
-
-## What I do
-
-I work across both sides of telecoms: running the platforms and writing the software that sits on top of them. Day to day that means SIP and media infrastructure, call-flow engines, and the web tooling that makes it manageable for customers and support teams.
-
-- Designing and operating FreeSWITCH, Kamailio and rtpengine based voice platforms
-- Building multi-tenant CPaaS services, call-flow engines and ESL integrations
-- Developing admin portals, softphones and monitoring tools in TypeScript and Python
-- Automating infrastructure and observability for SIP and Teams Direct Routing setups
-
-## Selected work
-
-| Project | What it is |
-| --- | --- |
-| [mod_audio_fork](https://github.com/W1ck3dZA/mod_audio_fork) | FreeSWITCH module for streaming call audio over WebSockets (C++) |
-| [cloudvoice-portal](https://github.com/W1ck3dZA/cloudvoice-portal) | Customer administration portal for a cloud voice platform (TypeScript) |
-| [simple-ws-recorder](https://github.com/W1ck3dZA/simple-ws-recorder) | Minimal WebSocket server that accepts connections and records calls (Node.js) |
-| [SIPp](https://github.com/W1ck3dZA/SIPp) | Fork of the SIP traffic generator, used for load and protocol testing |
+<a href="https://github.com/W1ck3dZA/mod_audio_fork"><img src="assets/project-mod_audio_fork-light.svg#gh-light-mode-only" width="49%" alt="mod_audio_fork: FreeSWITCH module that streams call audio to a WebSocket server in real time. C++."><img src="assets/project-mod_audio_fork-dark.svg#gh-dark-mode-only" width="49%" alt="mod_audio_fork: FreeSWITCH module that streams call audio to a WebSocket server in real time. C++."></a>
+<a href="https://github.com/W1ck3dZA/cloudvoice-portal"><img src="assets/project-cloudvoice-portal-light.svg#gh-light-mode-only" width="49%" alt="cloudvoice-portal: customer administration portal for a multi-tenant cloud voice platform. TypeScript."><img src="assets/project-cloudvoice-portal-dark.svg#gh-dark-mode-only" width="49%" alt="cloudvoice-portal: customer administration portal for a multi-tenant cloud voice platform. TypeScript."></a>
+<a href="https://github.com/W1ck3dZA/simple-ws-recorder"><img src="assets/project-simple-ws-recorder-light.svg#gh-light-mode-only" width="49%" alt="simple-ws-recorder: minimal WebSocket server that accepts audio streams and records the calls. JavaScript."><img src="assets/project-simple-ws-recorder-dark.svg#gh-dark-mode-only" width="49%" alt="simple-ws-recorder: minimal WebSocket server that accepts audio streams and records the calls. JavaScript."></a>
+<a href="https://github.com/W1ck3dZA/SIPp"><img src="assets/project-sipp-light.svg#gh-light-mode-only" width="49%" alt="SIPp: install script and UAC and UAS scenarios for SIP load, media and failure testing. Shell."><img src="assets/project-sipp-dark.svg#gh-dark-mode-only" width="49%" alt="SIPp: install script and UAC and UAS scenarios for SIP load, media and failure testing. Shell."></a>
 
 ## Toolbox
 
-**Voice and signalling:** FreeSWITCH, Kamailio, rtpengine, SIP, WebRTC, Jambonz, HOMER
+| Area | Tools |
+| --- | --- |
+| Voice and signalling | Kazoo, FreeSWITCH, Kamailio, rtpengine, SIP, WebRTC, Jambonz, HOMER |
+| Languages | TypeScript, Python, C, C++, Erlang, Shell |
+| Apps | React, Vite, Node.js, Fastify, Express, Django |
+| Data and messaging | PostgreSQL, ClickHouse, CouchDB, Redis, RabbitMQ |
+| Platform | Debian, Docker, Ansible, Proxmox, HAProxy, Prometheus, Grafana, Checkmk |
 
-**Languages:** TypeScript, Python, JavaScript, C++, Shell
+## How I work
 
-**Platform:** Docker, Linux, RabbitMQ, Redis, Ansible, Proxmox, CheckMK
-
-## Working principles
-
-- Small, focused files split by role instead of one large module
-- Containerised services with explicit names, volumes and networks
-- Diagnose with captures and metrics before changing anything
+- Capture first: read the SIP trace and the metrics before changing anything.
+- Small files with one job each, instead of one large module.
+- Containers with explicit names, volumes and networks, so every service is easy to find.
+- One design system across every portal, so all of them look and behave the same.
 
 ## Get in touch
 
-Open an issue or discussion on any repository above.
-
-<div align="center">
-
-<sub>Always learning, usually debugging a SIP trace.</sub>
-
-</div>
+Open an issue or a discussion on any repository above.
