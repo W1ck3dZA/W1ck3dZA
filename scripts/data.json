@@ -3,9 +3,18 @@
   "role": "Systems administrator and software developer",
   "summary": "I run voice platforms and write the software that sits on top of them.",
   "facts": [
-    ["building-2", "iMobility"],
-    ["map-pin", "South Africa"],
-    ["radio-tower", "SIP, media and CPaaS"]
+    [
+      "building-2",
+      "iMobility"
+    ],
+    [
+      "map-pin",
+      "South Africa"
+    ],
+    [
+      "radio-tower",
+      "SIP, media and CPaaS"
+    ]
   ],
   "focus": [
     {
@@ -15,7 +24,12 @@
         "Kazoo clusters with FreeSWITCH and Kamailio: building",
         "the images, patching modules and running production."
       ],
-      "tags": ["Kazoo", "FreeSWITCH", "Kamailio", "rtpengine"]
+      "tags": [
+        "Kazoo",
+        "FreeSWITCH",
+        "Kamailio",
+        "rtpengine"
+      ]
     },
     {
       "icon": "audio-waveform",
@@ -24,7 +38,11 @@
         "A FreeSWITCH module that tells people from machines",
         "offline, with a training pipeline and a hosted API."
       ],
-      "tags": ["C", "Python", "ClickHouse"]
+      "tags": [
+        "C",
+        "Python",
+        "ClickHouse"
+      ]
     },
     {
       "icon": "bot",
@@ -33,7 +51,12 @@
         "MCP servers for SIP capture, monitoring and carrier",
         "APIs, and AI voice agents bridged into live calls."
       ],
-      "tags": ["MCP", "HOMER", "Checkmk", "ESL"]
+      "tags": [
+        "MCP",
+        "HOMER",
+        "Checkmk",
+        "ESL"
+      ]
     },
     {
       "icon": "layout-dashboard",
@@ -42,7 +65,12 @@
         "Customer portals, staff CRMs and number intelligence,",
         "phone-first and built on one shared design system."
       ],
-      "tags": ["React", "TypeScript", "Node.js", "Django"]
+      "tags": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Django"
+      ]
     }
   ],
   "projects": [
