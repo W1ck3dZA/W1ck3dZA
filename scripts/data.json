@@ -1,7 +1,7 @@
 {
   "name": "Quinten",
   "role": "Systems administrator and software developer",
-  "summary": "I run voice platforms and write the software that sits on top of them.",
+  "summary": "I build the whole call: from the carrier trunk to the AI on the line.",
   "facts": [
     [
       "building-2",
@@ -16,60 +16,182 @@
       "SIP, media and CPaaS"
     ]
   ],
-  "focus": [
+  "ladder": {
+    "lanes": [
+      "Carrier",
+      "Kamailio",
+      "FreeSWITCH",
+      "App"
+    ],
+    "rows": [
+      {
+        "from": 0,
+        "to": 1,
+        "msg": "INVITE",
+        "title": "Carrier interconnects",
+        "line": "SIP trunks, number formats and softswitch routing."
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "msg": "INVITE",
+        "title": "Edge and security",
+        "line": "Trusted IPs, scanner filtering and toll-fraud checks."
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "msg": "INVITE",
+        "title": "Media and modules",
+        "line": "FreeSWITCH modules in C: audio streaming, call detection."
+      },
+      {
+        "from": 3,
+        "to": 0,
+        "msg": "200 OK",
+        "title": "Call control",
+        "line": "ESL apps, Kazoo call flows, dialers and SMS-to-voice."
+      },
+      {
+        "from": 0,
+        "to": 3,
+        "msg": "RTP",
+        "media": true,
+        "title": "Real-time AI",
+        "line": "Live call audio to speech engines and AI voice agents."
+      },
+      {
+        "from": 0,
+        "to": 3,
+        "msg": "BYE",
+        "title": "After the call",
+        "line": "CDRs in ClickHouse, HOMER captures, fraud reports."
+      }
+    ]
+  },
+  "skills": [
     {
-      "icon": "phone-call",
-      "title": "Voice platforms",
+      "icon": "server-cog",
+      "title": "Run voice platforms",
       "lines": [
-        "Kazoo clusters with FreeSWITCH and Kamailio: building",
-        "the images, patching modules and running production."
+        "Build and operate Kazoo clusters with FreeSWITCH,",
+        "Kamailio, HAProxy and CouchDB, from images to",
+        "load tests, upgrades and live incidents."
       ],
       "tags": [
         "Kazoo",
-        "FreeSWITCH",
         "Kamailio",
-        "rtpengine"
+        "FreeSWITCH"
+      ]
+    },
+    {
+      "icon": "cpu",
+      "title": "Write low-level code",
+      "lines": [
+        "FreeSWITCH media bugs and modules in C, patches",
+        "to Kazoo in Erlang, and firmware for ESP32",
+        "boards with a touchscreen."
+      ],
+      "tags": [
+        "C",
+        "C++",
+        "Erlang"
       ]
     },
     {
       "icon": "audio-waveform",
-      "title": "Call classification",
+      "title": "Put machine learning on calls",
       "lines": [
-        "A FreeSWITCH module that tells people from machines",
-        "offline, with a training pipeline and a hosted API."
+        "Label calls, train a classifier, and run it offline",
+        "inside the switch, with a review portal to compare",
+        "models before release."
       ],
       "tags": [
-        "C",
         "Python",
+        "C",
         "ClickHouse"
       ]
     },
     {
       "icon": "bot",
-      "title": "Agents and MCP servers",
+      "title": "Build AI agents and MCP servers",
       "lines": [
-        "MCP servers for SIP capture, monitoring and carrier",
-        "APIs, and AI voice agents bridged into live calls."
+        "MCP servers for SIP capture, monitoring, softswitch",
+        "and number APIs, plus voice and WhatsApp agents",
+        "that work on live calls and chats."
       ],
       "tags": [
         "MCP",
-        "HOMER",
-        "Checkmk",
-        "ESL"
+        "TypeScript",
+        "Python"
       ]
     },
     {
       "icon": "layout-dashboard",
-      "title": "Portals and products",
+      "title": "Ship products end to end",
       "lines": [
-        "Customer portals, staff CRMs and number intelligence,",
-        "phone-first and built on one shared design system."
+        "API, workers and a phone-first portal for each",
+        "product, on one shared design system so every",
+        "screen looks and behaves the same."
       ],
       "tags": [
         "React",
-        "TypeScript",
         "Node.js",
         "Django"
+      ]
+    },
+    {
+      "icon": "shield-check",
+      "title": "Keep it running",
+      "lines": [
+        "Ansible, Docker and Proxmox for the servers;",
+        "Prometheus, Grafana, Checkmk and HOMER to see",
+        "problems before customers do."
+      ],
+      "tags": [
+        "Ansible",
+        "Checkmk",
+        "HOMER"
+      ]
+    }
+  ],
+  "side": [
+    {
+      "icon": "radar",
+      "title": "ADS-B radar",
+      "lines": [
+        "ESP32 firmware for a cheap",
+        "touchscreen board that plots",
+        "aircraft overhead."
+      ],
+      "tags": [
+        "C",
+        "ESP32"
+      ]
+    },
+    {
+      "icon": "plane",
+      "title": "Flight estimator",
+      "lines": [
+        "Charter flight feasibility:",
+        "crew currency, weight and",
+        "balance, and performance."
+      ],
+      "tags": [
+        "JavaScript"
+      ]
+    },
+    {
+      "icon": "brain",
+      "title": "Second brain",
+      "lines": [
+        "Markdown vault with an MCP",
+        "server, REST API and a",
+        "graph explorer."
+      ],
+      "tags": [
+        "TypeScript",
+        "MCP"
       ]
     }
   ],
